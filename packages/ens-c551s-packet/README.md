@@ -41,4 +41,15 @@ and command marker after each of these writes.
 | Active unit | `01 80 A1 00 <unit> <medium>` | All seven modes were acknowledged and followed by readings in the requested mode. |
 | Tare | `01 85 A1 00` | The acknowledgement preceded a tare notification and a zero reading. |
 
-This package decodes gram measurements. It does not send setting commands.
+`encodeScaleCommand(command, sequence)` returns the bytes and marker for a
+write to `0xFFF2`. `parseScaleAcknowledgment(data)` returns the sequence and
+marker from a valid reply. The Bluetooth client sends the bytes and matches
+both values before treating a command as acknowledged.
+
+Other notifications observed on `0xFFF1` include unit changes
+(`01 82 A1 00`, followed by unit and medium) and tare applied
+(`01 86 A1 00 01`, followed by a zero measurement). The same measurement frame
+also reported values in all six non-gram display modes. Its magnitude is in
+tenths for mL and hundredths for ounces, pounds and ounces (total ounces),
+and fluid ounces. Medium codes `01` and `02` indicate water and milk.
+No dedicated power-off command or notification has been verified.
