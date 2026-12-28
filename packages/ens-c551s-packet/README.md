@@ -24,3 +24,21 @@ automatic reconnection have not been verified.
 The [Luminary protocol notes](https://www.nickgregorich.com/posts/liberating-ble-data/#decoding-the-measurements)
 helped identify the sign, magnitude, and settled fields. The ENS-C551S frame
 captured here is 16 bytes, and the field offsets differ after the magnitude.
+
+## Observed setting commands
+
+VeSync sent the following commands to characteristic `0xFFF2` on the
+ENS-C551S-SUS with software revision `R0010V1003`. The frame layout is
+`A5 22 <sequence> <payload length LE16> <checksum> <payload>`. The checksum
+makes the sum of all frame bytes modulo 256 equal to `0xFF`. The scale sent an
+application-level `A5 12` notification on `0xFFF1` with the matching sequence
+and command marker after each of these writes.
+
+| Action | Payload | Observed result |
+| --- | --- | --- |
+| Auto-off | `01 04 A1 00 <seconds LE16>` | VeSync writes for 30, 180, and 300 seconds were captured and acknowledged. |
+| Unit visibility | `01 02 41 00 <mask LE16>` | Bits 0–6 represent oz, lb:oz, fl oz water, fl oz milk, g, mL water, and mL milk. |
+| Active unit | `01 80 A1 00 <unit> <medium>` | All seven modes were acknowledged and followed by readings in the requested mode. |
+| Tare | `01 85 A1 00` | The acknowledgement preceded a tare notification and a zero reading. |
+
+This package decodes gram measurements. It does not send setting commands.
