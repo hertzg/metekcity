@@ -13,6 +13,8 @@ uses.
 
 ![](https://image.etekcity.com/thumb/201810/28/7f248c75a139b66b9d0e6b081c25a0a1.jpg)
 
+[ENS-C551S gram notifications](packages/ens-c551s-packet/README.md) use a separate packet format.
+
 ## BLE Protocol
 
 This section describes the protocol (what was researched so far)
