@@ -34,8 +34,8 @@ export const serialize = (
 ): ArrayBufferLike | null => {
   if (
     pkt.payload instanceof ArrayBuffer ||
-    (window.SharedArrayBuffer &&
-      pkt.payload instanceof window.SharedArrayBuffer)
+    (globalThis.SharedArrayBuffer &&
+      pkt.payload instanceof globalThis.SharedArrayBuffer)
   ) {
     return serializePacket(pkt as ISerializablePacket);
   }
